@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motherboard — Informatika Kelas XI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<style>
+
+  :root{
+    --bg:           #EEF2F8;
+    --surface:      #FFFFFF;
+    --ink:          #101826;
+    --ink-soft:     #4B5668;
+    --ink-faint:    #8993A5;
+    --line:         #DCE3EE;
+    --line-soft:    #E9EEF5;
+
+    --steel:        #5A6B88;
+    --steel-deep:   #36435A;
+    --steel-soft:   #E6EAF1;
+
+    --blue:         #2E5FA3;
+    --blue-deep:    #15335E;
+    --blue-soft:    #E3EBF8;
+
+    --navy:         #2C4E8C;
+    --navy-soft:    #DCE6F6;
+
+    --good:         #1F7A4D;
+    --good-soft:    #E3F3EA;
+    --bad:          #B23A3A;
+    --bad-soft:     #FBEAEA;
+
+    --radius-lg:    18px;
+    --radius-md:    10px;
+    --radius-sm:    6px;
+    --topbar-h:     64px;
+    --sidebar-w:    240px;
+    --sidebar-w-collapsed: 76px;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body:     'Inter', sans-serif;
+    --font-mono:     'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html, body{height:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.65;
+    overflow:hidden;
+  }
+  :focus-visible{outline:2px solid var(--blue); outline-offset:2px; border-radius:4px;}
+
+  /* ---------- APP SHELL ---------- */
+  .app{height:100vh;display:flex;}
+  .shell{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;}
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar{
+    width:var(--sidebar-w);flex:0 0 auto;height:100%;
+    background:var(--blue-deep);color:#fff;
+    display:flex;flex-direction:column;
+    transition:width .2s ease;overflow:hidden;
+  }
+  .sidebar.collapsed{width:var(--sidebar-w-collapsed);}
+
+  .sidebar-brand{
+    height:var(--topbar-h);flex:0 0 auto;display:flex;align-items:center;
+    gap:11px;padding:0 18px;border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  .sidebar-brand i{font-size:20px;color:#DCE6FA;flex-shrink:0;}
+  .sidebar-brand span{
+    font-family:var(--font-display);font-weight:600;font-size:14.5px;
+    white-space:nowrap;overflow:hidden;
+  }
+  .sidebar.collapsed .sidebar-brand{justify-content:center;padding:0;gap:0;}
+  .sidebar.collapsed .sidebar-brand span{display:none;}
+  .sidebar.collapsed .sidebar-brand > i{display:none;}
+
+  .sidebar-collapse-btn{
+    width:32px;height:32px;border-radius:var(--radius-sm);
+    border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.08);
+    color:#DCE6FA;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;margin-left:auto;flex-shrink:0;transition:background .15s;
+  }
+  .sidebar-collapse-btn:hover{background:rgba(255,255,255,0.16);}
+  .sidebar.collapsed .sidebar-collapse-btn{margin-left:0;}
+  .sidebar.collapsed .sidebar-collapse-btn i{transform:rotate(180deg);}
+
+  .sidebar-section{padding:18px 14px 6px;flex:1;overflow-y:auto;}
+  .sidebar-label{
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.1em;
+    text-transform:uppercase;color:rgba(220,230,250,0.45);
+    padding:0 10px;margin:0 0 8px;white-space:nowrap;
+  }
+  .sidebar.collapsed .sidebar-label{opacity:0;height:0;margin:0;overflow:hidden;}
+
+  .nav-list{display:flex;flex-direction:column;gap:2px;margin-bottom:18px;}
+  .nav-item{
+    display:flex;align-items:center;gap:12px;padding:10px;
+    border-radius:var(--radius-md);color:rgba(220,230,250,0.75);
+    text-decoration:none;font-size:13.5px;cursor:pointer;
+    white-space:nowrap;transition:background .15s, color .15s;
+    border:none;background:transparent;width:100%;text-align:left;
+    font-family:var(--font-body);
+  }
+  .nav-item i{font-size:18px;flex-shrink:0;width:18px;text-align:center;}
+  .nav-item:hover{background:rgba(255,255,255,0.08);color:#fff;}
+  .nav-item.active{background:rgba(255,255,255,0.14);color:#fff;font-weight:500;}
+  .nav-item .nav-text{overflow:hidden;}
+  .sidebar.collapsed .nav-item{justify-content:center;padding:10px 0;}
+  .sidebar.collapsed .nav-item .nav-text{display:none;}
+  .sidebar.collapsed .sidebar-section{padding:18px 10px 6px;}
+
+  .sidebar-footer{
+    padding:14px;border-top:1px solid rgba(255,255,255,0.12);flex:0 0 auto;
+  }
+  .sidebar-user{display:flex;align-items:center;gap:11px;}
+  .sidebar-user .avatar{
+    width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.14);
+    color:#fff;font-family:var(--font-mono);font-size:12px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .sidebar-user .who{overflow:hidden;white-space:nowrap;}
+  .sidebar-user .who p{margin:0;font-size:13px;color:#fff;}
+  .sidebar-user .who span{font-size:11.5px;color:rgba(220,230,250,0.55);}
+  .sidebar.collapsed .sidebar-user .who{display:none;}
+
+  .menu-toggle{
+    display:none;width:36px;height:36px;border-radius:var(--radius-md);
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
+    align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
+  }
+
+  .sidebar-scrim{display:none;}
+
+  /* ---------- TOPBAR ---------- */
+  .topbar{
+    height:var(--topbar-h);flex:0 0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 26px;background:var(--surface);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-id{display:flex;align-items:center;gap:14px;}
+  .topbar-icon{
+    width:38px;height:38px;border-radius:var(--radius-sm);
+    background:var(--blue-soft);color:var(--blue-deep);
+    display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+  }
+  .topbar-title{font-family:var(--font-display);font-weight:600;font-size:16px;margin:0;}
+  .topbar-sub{
+    font-family:var(--font-mono);font-size:11px;letter-spacing:0.07em;
+    text-transform:uppercase;color:var(--ink-faint);margin:1px 0 0;
+  }
+  .progress-meter{display:flex;flex-direction:column;gap:6px;min-width:190px;}
+  .progress-meter .pm-label{
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.07em;
+    text-transform:uppercase;color:var(--ink-faint);
+    display:flex;justify-content:space-between;
+  }
+  .pm-track{display:flex;gap:4px;}
+  .pm-seg{height:5px;flex:1;border-radius:2px;background:var(--line-soft);}
+  .pm-seg.filled{background:var(--blue);}
+
+  /* ---------- MAIN SPLIT ---------- */
+  .main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;}
+
+  .left-pane{min-height:0;overflow-y:auto;padding:30px 36px 60px;}
+  .left-pane::-webkit-scrollbar{width:10px;}
+  .left-pane::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px;}
+
+  .right-pane{min-height:0;position:relative;background:var(--blue-deep);border-left:1px solid var(--line);}
+
+  .content-wrap{max-width:680px;margin:0 auto;}
+
+  /* ---------- PAGES (one visible at a time, controlled by sidebar) ---------- */
+  .page{display:none;}
+  .page.active{display:block;animation:fade .2s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(3px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion: reduce){.page.active{animation:none;}}
+
+  .page-head{margin-bottom:20px;}
+  .page-eyebrow{
+    font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;
+    text-transform:uppercase;color:var(--blue);margin:0 0 8px;
+  }
+  .page-head h1{font-family:var(--font-display);font-weight:700;font-size:28px;margin:0 0 8px;letter-spacing:-0.01em;}
+  .page-head p{margin:0;font-size:15px;color:var(--ink-soft);max-width:560px;}
+
+  .card{
+    position:relative;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--radius-lg);
+    padding:24px 26px;
+  }
+  .card .pad{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--line);}
+  .card .pad.tl{top:13px;left:13px;} .card .pad.tr{top:13px;right:13px;}
+  .card .pad.bl{bottom:13px;left:13px;} .card .pad.br{bottom:13px;right:13px;}
+
+  .tip-box{
+    background:var(--blue-soft);border-radius:var(--radius-md);
+    padding:13px 16px;font-size:13.5px;color:var(--blue-deep);
+    display:flex;gap:10px;align-items:flex-start;margin-top:14px;
+  }
+  .tip-box i{font-size:16px;margin-top:1px;}
+
+  .goal-list{display:flex;flex-direction:column;}
+  .goal-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line-soft);}
+  .goal-item:last-child{border-bottom:none;}
+  .goal-num{
+    font-family:var(--font-mono);font-size:11.5px;color:var(--blue-deep);
+    background:var(--blue-soft);width:24px;height:24px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+  }
+  .goal-item p{margin:0;font-size:14.5px;color:var(--ink);}
+
+  .component-list{display:flex;flex-direction:column;}
+  .component-item{display:flex;gap:13px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line-soft);}
+  .component-item:last-child{border-bottom:none;}
+  .component-item .ci-icon{
+    width:32px;height:32px;border-radius:var(--radius-sm);
+    background:var(--steel-soft);color:var(--steel-deep);
+    display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+  }
+  .component-item p{margin:0;font-size:14.5px;color:var(--ink);}
+  .component-item span.label{font-weight:600;}
+  .component-item small{display:block;color:var(--ink-soft);font-size:13px;margin-top:2px;}
+
+  table.specs{width:100%;border-collapse:collapse;font-size:13.5px;}
+  table.specs td{padding:11px 4px;border-bottom:1px solid var(--line-soft);}
+  table.specs td:first-child{
+    font-family:var(--font-mono);color:var(--ink-faint);font-size:12.5px;
+    text-transform:uppercase;letter-spacing:0.04em;width:38%;
+  }
+  table.specs td:last-child{font-weight:500;color:var(--ink);}
+  table.specs tr:last-child td{border-bottom:none;}
+
+  .panel-footer{
+    margin-top:20px;padding-top:16px;border-top:1px solid var(--line-soft);
+    display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;
+  }
+  .action-btn{
+    font-family:var(--font-body);font-size:13px;font-weight:500;
+    padding:10px 18px;border:1px solid var(--line);background:var(--surface);
+    border-radius:var(--radius-md);cursor:pointer;color:var(--ink);
+    display:inline-flex;align-items:center;gap:6px;
+    transition:border-color .15s, color .15s;
+  }
+  .action-btn:hover{border-color:var(--blue);color:var(--blue-deep);}
+  .action-btn.primary{background:var(--blue-deep);color:#fff;border-color:var(--blue-deep);}
+  .action-btn.primary:hover{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+  /* ---------- KUIS ---------- */
+  .quiz-item{padding:16px 0;border-bottom:1px solid var(--line-soft);}
+  .quiz-item:last-child{border-bottom:none;}
+  .quiz-q{display:flex;gap:10px;margin-bottom:10px;}
+  .quiz-q .qn{
+    font-family:var(--font-mono);font-size:12px;color:var(--navy);
+    background:var(--navy-soft);width:22px;height:22px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+  }
+  .quiz-q p{margin:0;font-size:14.5px;font-weight:500;}
+  .quiz-options{display:flex;flex-direction:column;gap:8px;padding-left:32px;}
+  .quiz-option{
+    display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-soft);
+    padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius-md);
+    cursor:pointer;transition:border-color .15s, background .15s;
+  }
+  .quiz-option:hover{border-color:var(--blue);}
+  .quiz-option input{accent-color:var(--blue);}
+  .quiz-option.correct{border-color:var(--good);background:var(--good-soft);color:var(--good);}
+  .quiz-option.incorrect{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);}
+
+  .quiz-footer{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+  .quiz-score{font-family:var(--font-mono);font-size:13px;color:var(--ink-soft);}
+  .quiz-score.show{color:var(--blue-deep);font-weight:500;}
+
+  /* ---------- RIGHT PANE / EMBED ---------- */
+  .embed-toolbar{
+    position:absolute;top:18px;left:18px;right:18px;z-index:6;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .source-pill{
+    font-family:var(--font-mono);font-size:11px;letter-spacing:0.04em;
+    color:#DCE6FA;background:rgba(255,255,255,0.12);
+    padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px);
+  }
+  .icon-btn{
+    width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.12);
+    border-radius:var(--radius-md);cursor:pointer;color:#fff;
+    transition:background .15s;backdrop-filter:blur(4px);
+  }
+  .icon-btn:hover{background:rgba(255,255,255,0.22);}
+
+  .embed-frame-wrap{position:relative;width:100%;height:100%;overflow:hidden;}
+  .embed-frame-wrap iframe{
+    width:100% !important;height:100% !important;
+    max-width:none !important;max-height:none !important;
+    border:0 !important;display:block !important;position:absolute !important;
+    top:0;left:0;
+  }
+
+  .embed-frame-wrap.placeholder{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:12px;text-align:center;padding:40px;
+  }
+  .embed-frame-wrap.placeholder::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size:32px 32px;
+  }
+  .embed-frame-wrap.placeholder i{font-size:42px;color:rgba(255,255,255,0.5);position:relative;}
+  .embed-frame-wrap.placeholder p{margin:0;font-size:14.5px;color:rgba(255,255,255,0.88);position:relative;max-width:320px;}
+  .embed-frame-wrap.placeholder .hint{font-size:11.5px;color:rgba(255,255,255,0.5);font-family:var(--font-mono);position:relative;}
+
+  .embed-frame-wrap:fullscreen{background:#000;}
+  .embed-frame-wrap:fullscreen iframe{width:100%;height:100%;}
+
+  .fs-exit-btn{
+    position:absolute;top:18px;right:18px;display:none;
+    width:38px;height:38px;align-items:center;justify-content:center;
+    background:rgba(0,0,0,0.55);color:#fff;border:none;border-radius:50%;
+    cursor:pointer;z-index:7;
+  }
+  .embed-frame-wrap:fullscreen .fs-exit-btn{display:flex;}
+
+  /* ---------- RESPONSIVE FALLBACK ---------- */
+  @media (max-width:900px){
+    body{overflow-y:auto;}
+    .app{height:auto;min-height:100vh;}
+    .main{grid-template-columns:1fr;}
+    .right-pane{height:62vh;order:-1;border-left:none;border-bottom:1px solid var(--line);}
+    .left-pane{overflow-y:visible;padding:24px 20px 40px;}
+    .topbar{flex-wrap:wrap;height:auto;padding:14px 20px;gap:10px;}
+    .progress-meter{min-width:160px;}
+    .page-head h1{font-size:24px;}
+
+    .menu-toggle{display:flex;}
+    .sidebar{
+      position:fixed;top:0;left:0;z-index:30;
+      width:240px !important;height:100vh;
+      transform:translateX(-100%);transition:transform .2s ease;
+    }
+    .sidebar.mobile-open{transform:translateX(0);}
+    .sidebar-collapse-btn{display:none;}
+    .sidebar-scrim{display:none;position:fixed;inset:0;background:rgba(10,16,28,0.45);z-index:20;}
+    .sidebar-scrim.show{display:block;}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <i class="ti ti-cpu"></i>
+      <span>Motherboard</span>
+      <button class="sidebar-collapse-btn" id="collapseBtn" aria-label="Lipat menu">
+        <i class="ti ti-chevron-left"></i>
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Isi pembelajaran</p>
+      <nav class="nav-list">
+        <button class="nav-item active" data-target="page-pengertian" title="Pengertian"><i class="ti ti-info-circle"></i><span class="nav-text">Pengertian</span></button>
+        <button class="nav-item" data-target="page-tujuan" title="Tujuan pembelajaran"><i class="ti ti-target-arrow"></i><span class="nav-text">Tujuan pembelajaran</span></button>
+        <button class="nav-item" data-target="page-komponen" title="Komponen utama"><i class="ti ti-puzzle"></i><span class="nav-text">Komponen utama</span></button>
+        <button class="nav-item" data-target="page-soket" title="Soket dan slot"><i class="ti ti-plug"></i><span class="nav-text">Soket &amp; slot</span></button>
+        <button class="nav-item" data-target="page-fungsi" title="Fungsi"><i class="ti ti-bolt"></i><span class="nav-text">Fungsi</span></button>
+        <button class="nav-item" data-target="page-kuis" title="Kuis"><i class="ti ti-clipboard-list"></i><span class="nav-text">Kuis</span></button>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <span class="avatar">XI</span>
+        <div class="who">
+          <p>Kelas XI - Informatika</p>
+          <span>Semester ganjil</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="shell">
+
+    <header class="topbar">
+      <div class="topbar-id">
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu"><i class="ti ti-menu-2"></i></button>
+        <div class="topbar-icon"><i class="ti ti-cpu"></i></div>
+        <div>
+          <p class="topbar-title">Motherboard</p>
+          <p class="topbar-sub">Informatika · Kelas XI · Modul perangkat keras</p>
+        </div>
+      </div>
+      <div class="progress-meter">
+        <span class="pm-label"><span>Progres modul</span><span>03 / 08</span></span>
+        <div class="pm-track">
+          <span class="pm-seg filled"></span><span class="pm-seg filled"></span><span class="pm-seg filled"></span>
+          <span class="pm-seg"></span><span class="pm-seg"></span><span class="pm-seg"></span>
+          <span class="pm-seg"></span><span class="pm-seg"></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="main">
+
+      <!-- ===== KIRI: SATU HALAMAN AKTIF SESUAI MENU SIDEBAR ===== -->
+      <div class="left-pane">
+
+        <div class="page active" id="page-pengertian">
+          <div class="content-wrap">
+            <div class="page-head">
+              <p class="page-eyebrow">Bagian 01</p>
+              <h1>Pengertian motherboard</h1>
+              <p>Mengenal apa itu motherboard dan perannya sebagai pusat penghubung seluruh perangkat keras komputer.</p>
+            </div>
+            <div class="card">
+              <span class="pad tl"></span><span class="pad tr"></span><span class="pad bl"></span><span class="pad br"></span>
+              <p style="margin:0;font-size:14.5px;color:var(--ink-soft);">Motherboard, atau papan induk, adalah papan sirkuit utama pada komputer yang menghubungkan dan mengoordinasikan kerja seluruh komponen perangkat keras, seperti prosesor, RAM, kartu grafis, dan media penyimpanan, agar dapat bekerja sebagai satu sistem yang utuh.</p>
+              <div class="tip-box">
+                <i class="ti ti-bulb"></i>
+                <span>Analogi: motherboard berperan seperti sistem saraf tubuh manusia, yang menghubungkan setiap organ agar dapat bekerja sama dengan selaras.</span>
+              </div>
+            </div>
+            <div class="panel-footer">
+              <button class="action-btn" onclick="alert('Hubungkan tombol ini ke fitur tanya-jawab atau chat guru Anda')">Tanya lebih lanjut <i class="ti ti-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="page" id="page-tujuan">
+          <div class="content-wrap">
+            <div class="page-head">
+              <p class="page-eyebrow">Bagian 02</p>
+              <h1>Tujuan pembelajaran</h1>
+              <p>Capaian yang diharapkan setelah Anda menyelesaikan modul motherboard ini.</p>
+            </div>
+            <div class="card">
+              <span class="pad tl"></span><span class="pad tr"></span><span class="pad bl"></span><span class="pad br"></span>
+              <div class="goal-list">
+                <div class="goal-item"><span class="goal-num">1</span><p>Menjelaskan pengertian dan peran motherboard dalam sistem komputer</p></div>
+                <div class="goal-item"><span class="goal-num">2</span><p>Mengidentifikasi komponen utama motherboard beserta fungsinya</p></div>
+                <div class="goal-item"><span class="goal-num">3</span><p>Membedakan jenis soket dan slot ekspansi pada motherboard</p></div>
+                <div class="goal-item"><span class="goal-num">4</span><p>Menggunakan simulator untuk merangkai komponen motherboard secara virtual</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page" id="page-komponen">
+          <div class="content-wrap">
+            <div class="page-head">
+              <p class="page-eyebrow">Bagian 03</p>
+              <h1>Komponen utama</h1>
+              <p>Bagian-bagian penting yang menyusun sebuah motherboard dan peran masing-masing.</p>
+            </div>
+            <div class="card">
+              <span class="pad tl"></span><span class="pad tr"></span><span class="pad bl"></span><span class="pad br"></span>
+              <div class="component-list">
+                <div class="component-item">
+                  <span class="ci-icon"><i class="ti ti-square"></i></span>
+                  <p><span class="label">Chipset</span><small>Mengatur jalur komunikasi data antar komponen utama</small></p>
+                </div>
+                <div class="component-item">
+                  <span class="ci-icon"><i class="ti ti-bolt"></i></span>
+                  <p><span class="label">Power connector</span><small>Menyalurkan daya listrik dari PSU ke seluruh papan</small></p>
+                </div>
+                <div class="component-item">
+                  <span class="ci-icon"><i class="ti ti-device-sd-card"></i></span>
+                  <p><span class="label">Storage connector</span><small>Port SATA dan M.2 untuk media penyimpanan</small></p>
+                </div>
+                <div class="component-item">
+                  <span class="ci-icon"><i class="ti ti-chip"></i></span>
+                  <p><span class="label">BIOS / UEFI</span><small>Firmware yang dijalankan pertama kali saat komputer menyala</small></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page" id="page-soket">
+          <div class="content-wrap">
+            <div class="page-head">
+              <p class="page-eyebrow">Bagian 04</p>
+              <h1>Soket &amp; slot ekspansi</h1>
+              <p>Tempat dudukan dan jalur tambahan untuk memasang berbagai komponen pada motherboard.</p>
+            </div>
+            <div class="card">
+              <span class="pad tl"></span><span class="pad tr"></span><span class="pad bl"></span><span class="pad br"></span>
+              <table class="specs">
+                <tr><td>Soket CPU</td><td>Tempat dudukan prosesor</td></tr>
+                <tr><td>Slot RAM</td><td>Tempat modul memori</td></tr>
+                <tr><td>Slot PCIe</td><td>Kartu grafis dan kartu ekspansi lain</td></tr>
+                <tr><td>Slot M.2</td><td>SSD berkecepatan tinggi</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="page" id="page-fungsi">
+          <div class="content-wrap">
+            <div class="page-head">
+              <p class="page-eyebrow">Bagian 05</p>
+              <h1>Fungsi motherboard</h1>
+              <p>Peran motherboard secara keseluruhan dalam menjalankan sebuah sistem komputer.</p>
+            </div>
+            <div class="card">
+              <span class="pad tl"></span><span class="pad tr"></span><span class="pad bl"></span><span class="pad br"></span>
+              <p style="margin:0;font-size:14.5px;color:var(--ink-soft);">Mendistribusikan daya listrik ke seluruh komponen, menyediakan jalur komunikasi data antar perangkat keras, serta menjadi tempat pemasangan fisik komponen utama sehingga komputer dapat berfungsi sebagai satu sistem yang terintegrasi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="page" id="page-kuis">
+          <div class="content-wrap">
+            <div class="page-head">
+              <p class="page-eyebrow">Bagian 06</p>
+              <h1>Kuis</h1>
+              <p>Uji pemahaman Anda tentang motherboard melalui lima pertanyaan berikut.</p>
+            </div>
+            <div class="card">
+              <span class="pad tl"></span><span class="pad tr"></span><span class="pad bl"></span><span class="pad br"></span>
+              <form id="quizForm">
+                <div class="quiz-item">
+                  <div class="quiz-q"><span class="qn">1</span><p>Komponen yang berfungsi mengatur jalur komunikasi data antar komponen pada motherboard disebut?</p></div>
+                  <div class="quiz-options" data-correct="b">
+                    <label class="quiz-option"><input type="radio" name="q1" value="a"> RAM</label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="b"> Chipset</label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="c"> PSU</label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="d"> Harddisk</label>
+                  </div>
+                </div>
+
+                <div class="quiz-item">
+                  <div class="quiz-q"><span class="qn">2</span><p>Tempat dudukan prosesor pada motherboard disebut?</p></div>
+                  <div class="quiz-options" data-correct="b">
+                    <label class="quiz-option"><input type="radio" name="q2" value="a"> Slot RAM</label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="b"> Soket CPU</label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="c"> Slot PCIe</label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="d"> Port SATA</label>
+                  </div>
+                </div>
+
+                <div class="quiz-item">
+                  <div class="quiz-q"><span class="qn">3</span><p>Firmware yang dijalankan pertama kali saat komputer dinyalakan adalah?</p></div>
+                  <div class="quiz-options" data-correct="a">
+                    <label class="quiz-option"><input type="radio" name="q3" value="a"> BIOS / UEFI</label>
+                    <label class="quiz-option"><input type="radio" name="q3" value="b"> Chipset</label>
+                    <label class="quiz-option"><input type="radio" name="q3" value="c"> Power connector</label>
+                    <label class="quiz-option"><input type="radio" name="q3" value="d"> Driver perangkat</label>
+                  </div>
+                </div>
+
+                <div class="quiz-item">
+                  <div class="quiz-q"><span class="qn">4</span><p>Slot yang umum digunakan untuk memasang kartu grafis adalah?</p></div>
+                  <div class="quiz-options" data-correct="c">
+                    <label class="quiz-option"><input type="radio" name="q4" value="a"> Slot M.2</label>
+                    <label class="quiz-option"><input type="radio" name="q4" value="b"> Slot RAM</label>
+                    <label class="quiz-option"><input type="radio" name="q4" value="c"> Slot PCIe</label>
+                    <label class="quiz-option"><input type="radio" name="q4" value="d"> Soket CPU</label>
+                  </div>
+                </div>
+
+                <div class="quiz-item">
+                  <div class="quiz-q"><span class="qn">5</span><p>Fungsi utama power connector pada motherboard adalah?</p></div>
+                  <div class="quiz-options" data-correct="b">
+                    <label class="quiz-option"><input type="radio" name="q5" value="a"> Menyimpan data pengguna</label>
+                    <label class="quiz-option"><input type="radio" name="q5" value="b"> Menyalurkan daya listrik dari PSU</label>
+                    <label class="quiz-option"><input type="radio" name="q5" value="c"> Mengatur suhu prosesor</label>
+                    <label class="quiz-option"><input type="radio" name="q5" value="d"> Menghubungkan ke internet</label>
+                  </div>
+                </div>
+
+                <div class="quiz-footer">
+                  <span class="quiz-score" id="quizScore">Belum dikerjakan</span>
+                  <button type="submit" class="action-btn primary">Periksa jawaban <i class="ti ti-check"></i></button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ===== KANAN: EMBED 3D PENUH, PERMANEN DI SETIAP MENU ===== -->
+      <div class="right-pane">
+        <div class="embed-toolbar">
+          <span class="source-pill">assembler edu · simulator 3d</span>
+          <button class="icon-btn" id="fsBtn" aria-label="Tampilkan layar penuh" title="Layar penuh">
+            <i class="ti ti-maximize" id="fsIcon"></i>
+          </button>
+        </div>
+
+        <div class="embed-frame-wrap" id="embedWrap">
+          <iframe src="https://viewer.assemblrworld.com/Embed/-mtj7euqLURQwe9QhhQl" allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" allowfullscreen></iframe>
+          <button class="fs-exit-btn" id="fsExitBtn" aria-label="Tutup layar penuh"><i class="ti ti-x"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // toast helper
+  function showToast(message){
+    let toast = document.getElementById('appToast');
+    if(!toast){
+      toast = document.createElement('div');
+      toast.id = 'appToast';
+      toast.style.position = 'fixed';
+      toast.style.bottom = '24px';
+      toast.style.left = '50%';
+      toast.style.transform = 'translateX(-50%)';
+      toast.style.background = '#15335E';
+      toast.style.color = '#fff';
+      toast.style.padding = '10px 18px';
+      toast.style.borderRadius = '10px';
+      toast.style.fontSize = '13.5px';
+      toast.style.fontFamily = "'Inter', sans-serif";
+      toast.style.boxShadow = '0 6px 18px rgba(16,24,38,0.25)';
+      toast.style.zIndex = '999';
+      toast.style.transition = 'opacity .2s ease';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.style.opacity = '1';
+    clearTimeout(toast._hideTimer);
+    toast._hideTimer = setTimeout(() => { toast.style.opacity = '0'; }, 2200);
+  }
+
+  // sidebar collapse (desktop) and slide-in (mobile)
+  const sidebar = document.getElementById('sidebar');
+  const collapseBtn = document.getElementById('collapseBtn');
+  const menuToggle = document.getElementById('menuToggle');
+  const sidebarScrim = document.getElementById('sidebarScrim');
+
+  if(collapseBtn && sidebar){
+    collapseBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('collapsed');
+    });
+  }
+
+  function openMobileSidebar(){
+    sidebar.classList.add('mobile-open');
+    sidebarScrim.classList.add('show');
+  }
+  function closeMobileSidebar(){
+    sidebar.classList.remove('mobile-open');
+    sidebarScrim.classList.remove('show');
+  }
+  if(menuToggle){ menuToggle.addEventListener('click', openMobileSidebar); }
+  if(sidebarScrim){ sidebarScrim.addEventListener('click', closeMobileSidebar); }
+
+  // sidebar items now ARE the page router: clicking one shows that section
+  // fully in the left pane, and hides every other section.
+  const navItems = document.querySelectorAll('.nav-item');
+  const pages = document.querySelectorAll('.page');
+  navItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const targetId = item.dataset.target;
+      navItems.forEach(n => n.classList.remove('active'));
+      pages.forEach(p => p.classList.remove('active'));
+      item.classList.add('active');
+      const targetPage = document.getElementById(targetId);
+      if(targetPage){
+        targetPage.classList.add('active');
+        document.querySelector('.left-pane').scrollTop = 0;
+      }
+      closeMobileSidebar();
+    });
+  });
+
+  // make sure any embedded iframe always fills the embed area completely,
+  // even if the embed code from Assembler edu includes its own fixed width/height
+  const embedWrapEl = document.getElementById('embedWrap');
+  if(embedWrapEl){
+    const fixEmbedSize = () => {
+      embedWrapEl.querySelectorAll('iframe').forEach(f => {
+        f.removeAttribute('width');
+        f.removeAttribute('height');
+      });
+    };
+    fixEmbedSize();
+    new MutationObserver(fixEmbedSize).observe(embedWrapEl, {childList:true, subtree:true});
+  }
+
+  // fullscreen for embed area only
+  const embedWrap = document.getElementById('embedWrap');
+  const fsBtn = document.getElementById('fsBtn');
+  const fsIcon = document.getElementById('fsIcon');
+  const fsExitBtn = document.getElementById('fsExitBtn');
+
+  function toggleFullscreen(){
+    if(!document.fullscreenElement){
+      if(embedWrap.requestFullscreen){ embedWrap.requestFullscreen(); }
+      else if(embedWrap.webkitRequestFullscreen){ embedWrap.webkitRequestFullscreen(); }
+    } else {
+      if(document.exitFullscreen){ document.exitFullscreen(); }
+      else if(document.webkitExitFullscreen){ document.webkitExitFullscreen(); }
+    }
+  }
+  fsBtn.addEventListener('click', toggleFullscreen);
+  fsExitBtn.addEventListener('click', toggleFullscreen);
+  document.addEventListener('fullscreenchange', () => {
+    const active = document.fullscreenElement === embedWrap;
+    fsIcon.className = active ? 'ti ti-minimize' : 'ti ti-maximize';
+    fsBtn.setAttribute('aria-label', active ? 'Tutup layar penuh' : 'Tampilkan layar penuh');
+  });
+
+  // quiz scoring
+  const quizForm = document.getElementById('quizForm');
+  const quizScore = document.getElementById('quizScore');
+  quizForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let correctCount = 0;
+    document.querySelectorAll('.quiz-options').forEach(group => {
+      const correctVal = group.dataset.correct;
+      const selected = group.querySelector('input:checked');
+      group.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('correct','incorrect'));
+      if(selected){
+        const selectedLabel = selected.closest('.quiz-option');
+        if(selected.value === correctVal){
+          selectedLabel.classList.add('correct');
+          correctCount++;
+        } else {
+          selectedLabel.classList.add('incorrect');
+          const correctInput = group.querySelector('input[value="' + correctVal + '"]');
+          correctInput.closest('.quiz-option').classList.add('correct');
+        }
+      } else {
+        const correctInput = group.querySelector('input[value="' + correctVal + '"]');
+        correctInput.closest('.quiz-option').classList.add('correct');
+      }
+    });
+    quizScore.textContent = 'Skor: ' + correctCount + ' dari 5 benar';
+    quizScore.classList.add('show');
+  });
+</script>
+
+</body>
+</html>
